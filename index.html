@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Junha Park</title>
+  <meta name="description" content="Junha Park, Ph.D. student in Electrical and Computer Engineering at Seoul National University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #12213D;
+      --navy: #1B2A49;
+      --signal: #3B78C9;
+      --amber: #D9962B;
+      --paper: #FFFFFF;
+      --mist: #F1F4F8;
+      --ink: #1E2738;
+      --slate: #5A6477;
+      --rule: #DDE3EB;
+      --serif: "Spectral", Georgia, "Times New Roman", serif;
+      --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; }
+    a { color: var(--signal); text-underline-offset: 3px; }
+    .nw { white-space: nowrap; }
+    a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+    svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; background: var(--night); color: #fff; }
+    .hero .net { position: absolute; right: -30px; top: 64px; height: calc(100% - 64px); width: 50%; min-width: 460px; opacity: .9; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 40%); mask-image: linear-gradient(to right, transparent, #000 40%); }
+    .net .link { stroke: rgba(255,255,255,.16); stroke-width: 1.4; }
+    .net .late { stroke: var(--amber); stroke-width: 1.6; stroke-dasharray: 5 6; opacity: .85; }
+    .net .node { fill: var(--signal); stroke: rgba(255,255,255,.55); stroke-width: 1.2; }
+    .net .down { fill: var(--night); stroke: var(--amber); stroke-width: 1.6; }
+    .net .pkt { fill: #fff; }
+    .net .pkt.slow { fill: var(--amber); }
+    @media (prefers-reduced-motion: reduce) { .net .pkt { display: none; } }
+
+    .topnav { position: relative; display: flex; justify-content: flex-end; gap: 26px; padding: 26px 0 0; font-size: 14.5px; overflow-x: auto; scrollbar-width: none; }
+    .topnav a { color: rgba(255,255,255,.72); text-decoration: none; white-space: nowrap; padding: 2px 0; border-bottom: 1px solid transparent; }
+    .topnav a:hover { color: #fff; border-bottom-color: rgba(255,255,255,.5); }
+
+    .id { position: relative; display: flex; align-items: center; gap: 40px; padding: 64px 0 76px; }
+    .photo { width: 150px; height: 200px; flex: none; padding: 5px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.04); }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo .initials { width: 100%; height: 100%; display: grid; place-items: center; background: var(--navy); font-family: var(--serif); font-size: 46px; color: rgba(255,255,255,.85); }
+    .photo .initials[hidden] { display: none; }
+    h1 { font-family: var(--serif); font-weight: 600; font-size: 54px; line-height: 1.05; letter-spacing: -0.01em; margin: 0 0 14px; }
+    .role { margin: 0; font-size: 17px; color: rgba(255,255,255,.88); }
+    .org { margin: 2px 0 26px; font-size: 17px; color: rgba(255,255,255,.66); }
+    .contact { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .contact li > * { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; color: #fff; font-size: 14.5px; text-decoration: none; background: rgba(18,33,61,.55); }
+    .contact a:hover { border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.08); }
+
+    /* Sections */
+    .row { border-top: 1px solid var(--rule); }
+    .row.band { background: var(--mist); border-top: 0; }
+    .row.band + .row { border-top: 0; }
+    .sec { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 48px; padding-top: 56px; padding-bottom: 56px; }
+    h2 { align-self: start; display: flex; align-items: baseline; gap: 12px; margin: 0; font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 1.25; color: var(--navy); }
+    h2::before { content: ""; width: 9px; height: 9px; flex: none; border-radius: 50%; border: 2px solid var(--signal); background: var(--paper); transform: translateY(-2px); }
+
+    /* Dated lists */
+    .list { list-style: none; margin: 0; padding: 0; }
+    .item { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+    .list > .item:first-child { padding-top: 0; }
+    .item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .item-main { display: flex; gap: 12px; align-items: baseline; min-width: 0; }
+    .item-main svg.i { color: var(--amber); transform: translateY(3px); }
+    .t { font-weight: 500; color: var(--ink); }
+    .sub { display: block; color: var(--slate); font-size: 15px; }
+    .when { flex: none; font-size: 14px; color: var(--navy); font-variant-numeric: tabular-nums; background: var(--mist); border-radius: 4px; padding: 2px 10px; white-space: nowrap; }
+
+    /* Research interests */
+    .lead { margin: 0 0 6px; font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1.3; color: var(--navy); }
+    .lead-sub { margin: 0 0 28px; font-family: var(--serif); font-style: italic; font-size: 17.5px; line-height: 1.5; color: var(--slate); max-width: 60ch; }
+    .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .tile { grid-column: span 2; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 20px 20px 22px; }
+    .tile:nth-child(n+4) { grid-column: span 3; }
+    .ico { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; margin-bottom: 14px; }
+    .ico svg.i { width: 21px; height: 21px; }
+    .tile h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--navy); }
+    .tile p { margin: 0; font-size: 15px; color: var(--slate); line-height: 1.55; }
+    .approach { margin: 22px 0 0; font-size: 15px; color: var(--slate); }
+    .approach b { color: var(--navy); font-weight: 600; }
+
+    /* Publications */
+    .pub { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+    .pub:first-child { padding-top: 0; }
+    .pub:last-child { border-bottom: 0; padding-bottom: 0; }
+    .venue { align-self: start; justify-self: start; font-size: 13px; font-weight: 600; letter-spacing: .01em; color: #fff; background: var(--navy); border-radius: 4px; padding: 4px 10px; white-space: nowrap; }
+    .pub h3 { margin: 0 0 4px; font-family: var(--serif); font-weight: 600; font-size: 19px; line-height: 1.35; color: var(--ink); }
+    .pub p { margin: 0; color: var(--slate); font-size: 15px; }
+    .pub p b { color: var(--ink); font-weight: 600; }
+    .pub .where { font-style: italic; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+    .badge.prize { background: #FBF1DE; color: #8A5A0B; }
+    .badge.prize svg.i { width: 14px; height: 14px; }
+
+    /* Projects */
+    .proj { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .proj li { background: var(--mist); padding: 18px 20px 20px; border-radius: 6px; }
+    .proj .status { display: inline-block; font-size: 13px; color: var(--signal); font-weight: 500; margin-bottom: 8px; }
+    .proj .status.ongoing { color: var(--slate); }
+    .proj h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--navy); }
+    .proj p { margin: 0; font-size: 15px; color: var(--slate); }
+
+    footer { background: var(--night); color: rgba(255,255,255,.6); font-size: 14px; }
+    footer .wrap { padding-top: 26px; padding-bottom: 26px; }
+
+    @media (max-width: 900px) {
+      .sec { grid-template-columns: 1fr; gap: 22px; padding-top: 44px; padding-bottom: 44px; }
+      .tiles { grid-template-columns: 1fr 1fr; }
+      .tile, .tile:nth-child(n+4) { grid-column: span 1; }
+      .tile:last-child { grid-column: 1 / -1; }
+      .proj { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding-left: 18px; padding-right: 18px; }
+      .topnav { justify-content: flex-start; flex-wrap: wrap; gap: 6px 18px; overflow: visible; }
+      .hero .net { opacity: .35; width: 100%; right: -160px; top: 40px; height: calc(100% - 40px); }
+      .id { flex-direction: column; align-items: flex-start; gap: 24px; padding: 36px 0 48px; }
+      .photo { width: 120px; height: 160px; }
+      h1 { font-size: 42px; }
+      .tiles { grid-template-columns: 1fr; }
+      .tile:last-child { grid-column: auto; }
+      .item { flex-direction: column; gap: 6px; }
+      .pub { grid-template-columns: 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-lab" viewBox="0 0 24 24"><circle cx="5" cy="17" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="17" r="2"/><path d="M6.2 15.3 10.8 7.7M13.2 7.7l4.6 7.6M7 17h10"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5"/><path d="M8.6 11.3 6 3h4l2 4.5L14 3h4l-2.6 8.3"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24"><path d="M4 4h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.5V14H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M6.5 9h.01M10 9h.01M13.5 9h.01"/><circle cx="20.5" cy="19" r="1.6"/><path d="M18 14.5l1.6 3"/></symbol>
+    <symbol id="i-alloc" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2.2" fill="#1B2A49"/><circle cx="15" cy="12" r="2.2" fill="#1B2A49"/><circle cx="10" cy="18" r="2.2" fill="#1B2A49"/></symbol>
+    <symbol id="i-learn" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle cx="9.5" cy="9" r="1.3"/><circle cx="14.5" cy="8" r="1.3"/><circle cx="12" cy="14" r="1.3"/><path d="M10.7 8.8l2.5-.5M10.1 10.1l1.3 2.7M14.1 9.2l-1.5 3.6M10.5 18.5h3"/></symbol>
+    <symbol id="i-edge" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="6" rx="1.5"/><rect x="3" y="14.5" width="18" height="6" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6M12 9.5v5"/></symbol>
+    <symbol id="i-wireless" viewBox="0 0 24 24"><circle cx="12" cy="10" r="1.6"/><path d="M12 11.6V21M9 21h6M8.6 6.6a4.8 4.8 0 0 0 0 6.8M15.4 6.6a4.8 4.8 0 0 1 0 6.8M5.7 3.7a8.9 8.9 0 0 0 0 12.6M18.3 3.7a8.9 8.9 0 0 1 0 12.6"/></symbol>
+  </svg>
+
+  <header class="hero">
+    <svg class="net" viewBox="0 0 560 360" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <g>
+        <line class="link" x1="40" y1="300" x2="150" y2="200"/>
+        <line class="link" x1="150" y1="200" x2="250" y2="90"/>
+        <line class="link" x1="150" y1="200" x2="290" y2="250"/>
+        <line class="link" x1="250" y1="90" x2="400" y2="130"/>
+        <line class="late" x1="290" y1="250" x2="400" y2="130"/>
+        <line class="link" x1="400" y1="130" x2="510" y2="60"/>
+        <line class="link" x1="250" y1="90" x2="510" y2="60"/>
+        <line class="link" x1="400" y1="130" x2="500" y2="240"/>
+        <line class="link" x1="290" y1="250" x2="390" y2="320"/>
+        <line class="link" x1="390" y1="320" x2="500" y2="240"/>
+        <line class="link" x1="500" y1="240" x2="560" y2="160"/>
+        <line class="link" x1="510" y1="60" x2="560" y2="10"/>
+      </g>
+      <circle class="node" cx="40" cy="300" r="5"/>
+      <circle class="node" cx="150" cy="200" r="6"/>
+      <circle class="node" cx="250" cy="90" r="6"/>
+      <circle class="node" cx="290" cy="250" r="5"/>
+      <circle class="node" cx="400" cy="130" r="7"/>
+      <circle class="node" cx="510" cy="60" r="5"/>
+      <circle class="node" cx="500" cy="240" r="6"/>
+      <circle class="down" cx="390" cy="320" r="6"/>
+      <path id="route" d="M40 300 L150 200 L250 90 L400 130 L500 240" fill="none"/>
+      <path id="slowroute" d="M290 250 L400 130" fill="none"/>
+      <circle class="pkt" r="3.2"><animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#route"/></animateMotion></circle>
+      <circle class="pkt slow" r="3"><animateMotion dur="11s" repeatCount="indefinite"><mpath href="#slowroute"/></animateMotion></circle>
+    </svg>
+
+    <div class="wrap">
+      <nav class="topnav" aria-label="Sections">
+        <a href="#education">Education</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Ongoing</a>
+        <a href="#awards">Awards</a>
+        <a href="#activities">Activities</a>
+      </nav>
+      <div class="id">
+        <div class="photo">
+          <img src="profile.jpg" alt="Junha Park"
+               onerror="this.remove(); document.getElementById('initials').hidden = false;">
+          <div id="initials" class="initials" hidden aria-hidden="true">JP</div>
+        </div>
+        <div>
+          <h1>Junha Park</h1>
+          <p class="role">Ph.D. Student, Electrical and Computer Engineering</p>
+          <p class="org">Seoul National University, Seoul, Republic of Korea</p>
+          <ul class="contact">
+            <li><span><svg class="i"><use href="#i-mail"/></svg>jhpark [at] netlab.snu.ac.kr</span></li>
+            <li><a href="cv.pdf" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-doc"/></svg>CV (PDF)</a></li>
+            <li><a href="http://netlab.snu.ac.kr" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-lab"/></svg>NETLAB</a></li>
+            <li><a href="https://nxc.snu.ac.kr" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-lab"/></svg>NXC Lab</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="row" id="education">
+      <section class="wrap sec" aria-labelledby="h-edu">
+        <h2 id="h-edu">Education</h2>
+        <ul class="list">
+          <li class="item">
+            <div><span class="t">Seoul National University</span><span class="sub">Ph.D./M.S. in Electrical and Computer Engineering</span><span class="sub">Advisors: Prof. Saewoong Bahk (President, ETRI) and Prof. Kyunghan Lee</span></div>
+            <span class="when">2021–present</span>
+          </li>
+          <li class="item">
+            <div><span class="t">Korea University</span><span class="sub">B.S. in Electrical and Electronic Engineering</span></div>
+            <span class="when">2020</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="row band" id="research">
+      <section class="wrap sec" aria-labelledby="h-res">
+        <h2 id="h-res">Research Interests</h2>
+        <div>
+          <p class="lead">Resilient and Responsive Networked Systems</p>
+          <p class="lead-sub">Systems that stay correct and responsive when the data or remote components they depend on are late, stale, missing, or failing.</p>
+          <ul class="tiles">
+            <li class="tile"><div class="ico"><svg class="i"><use href="#i-agent"/></svg></div><h3>Networking and Systems for LLM Agents</h3><p>Transport, scheduling, and runtime support for LLM agents acting over real networks and the live Web</p></li>
+            <li class="tile"><div class="ico"><svg class="i"><use href="#i-alloc"/></svg></div><h3>Resource Allocation and Value of Information</h3><p>Deciding when to send, hold, or refresh data, and when extra network resources are worth their cost</p></li>
+            <li class="tile"><div class="ico"><svg class="i"><use href="#i-learn"/></svg></div><h3>Learning over Networked Devices</h3><p>Keeping on-device models and LLM-agent memories from learning from network-corrupted evidence</p></li>
+            <li class="tile"><div class="ico"><svg class="i"><use href="#i-edge"/></svg></div><h3>Edge and Distributed Systems</h3><p>Edge-side scheduling around constrained clients, containing partial failures in distributed storage, and high-speed interconnects</p></li>
+            <li class="tile"><div class="ico"><svg class="i"><use href="#i-wireless"/></svg></div><h3>5G/6G and Wireless Systems</h3><p>Cellular latency and congestion control, <span class="nw">cellular–WLAN</span> aggregation, Wi-Fi 7, and neural receivers</p></li>
+          </ul>
+          <p class="approach"><b>Approach.</b> Formal models with provable bounds, built into unmodified real systems such as the Linux kernel, <span class="nw">HTTP/2–3</span>, and QUIC.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="row" id="publications">
+      <section class="wrap sec" aria-labelledby="h-pub">
+        <h2 id="h-pub">Publications</h2>
+        <div>
+          <article class="pub">
+            <span class="venue">ACM WWW 2027</span>
+            <div>
+              <h3>AQUIX: Preventing Silent Duplicate Writes by Browser Agents After Lost Responses</h3>
+              <p><b>Junha Park</b>, Kyunghan Lee, and Saewoong Bahk</p>
+              <p class="where">ACM WWW 2027 (in rebuttal)</p>
+            </div>
+          </article>
+          <article class="pub">
+            <span class="venue">ACM WWW 2027</span>
+            <div>
+              <h3>SpecStage: Speculating on Bytes Rather than Actions in Agent API Calls</h3>
+              <p><b>Junha Park</b>, Kyunghan Lee, and Saewoong Bahk</p>
+              <p class="where">ACM WWW 2027 (in rebuttal)</p>
+            </div>
+          </article>
+          <article class="pub">
+            <span class="venue">IEEE ICNP 2025</span>
+            <div>
+              <h3>Poster: Seamless Cellular-WLAN Aggregation with Connectivity-Aware Flow Control</h3>
+              <p><b>Junha Park</b> and Saewoong Bahk</p>
+              <p class="where">IEEE ICNP 2025 (Poster), Seoul, Korea, Sep. 2025</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <div class="row" id="projects">
+      <section class="wrap sec" aria-labelledby="h-proj">
+        <h2 id="h-proj">Ongoing Research</h2>
+        <ul class="proj">
+          <li><span class="status">Under review</span><h3>Edge Response Scheduling for Interactive Web</h3><p>Keeping user actions fast on web pages that are still loading</p></li>
+          <li><span class="status">Under review</span><h3>Distributed Storage Reliability</h3><p>Keeping client hosts responsive when distributed-storage servers partially fail</p></li>
+          <li><span class="status ongoing">Ongoing, extending a Silver Prize student paper (2026)</span><h3>Transport-Informed Lessons for AI Agents</h3><p>Keeping what LLM agents learn correct through transient network outages</p></li>
+          <li><span class="status ongoing">Ongoing</span><h3>Transmission Control for Agentic Workflows</h3><p>Sending shared data for branching agent workflows whose alternatives may be dropped</p></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="row" id="awards">
+      <section class="wrap sec" aria-labelledby="h-awd">
+        <h2 id="h-awd">Awards and Honors</h2>
+        <ul class="list">
+          <li class="item"><div class="item-main"><svg class="i"><use href="#i-medal"/></svg><span>1st Place, Qualcomm CEO Presentation, Qualcomm IT Program, San Diego, CA</span></div><span class="when">2022</span></li>
+          <li class="item"><div class="item-main"><svg class="i"><use href="#i-medal"/></svg><span>Best Student Award (1st Place), Qualcomm IT Program, San Diego, CA</span></div><span class="when">2022</span></li>
+          <li class="item"><div class="item-main"><svg class="i"><use href="#i-medal"/></svg><span>Silver Prize, IEEE Seoul Section Student Paper Contest</span></div><span class="when">2026</span></li>
+          <li class="item"><div class="item-main"><svg class="i"><use href="#i-medal"/></svg><span>1st Place, SNU WIN Academic Essay Competition</span></div><span class="when">2021</span></li>
+          <li class="item"><div class="item-main"><svg class="i"><use href="#i-medal"/></svg><span>Academic Excellence Scholarship, Seoul National University</span></div><span class="when">2021</span></li>
+          <li class="item"><div class="item-main"><svg class="i"><use href="#i-medal"/></svg><span>Gold and Silver Medals, Korean Mathematical Olympiad (KMO)</span></div><span class="when">2008, 2009</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="row" id="activities">
+      <section class="wrap sec" aria-labelledby="h-act">
+        <h2 id="h-act">Activities</h2>
+        <ul class="list">
+          <li class="item"><span>3GPP Delegate, Seoul National University</span></li>
+          <li class="item"><span>Qualcomm Snapdragon Summit Global Insiders Member (CEO-invited), Hawaii</span><span class="when">2022</span></li>
+          <li class="item"><span>Qualcomm Global Snapdragon Insiders Member (CEO-selected)</span><span class="when">2022–present</span></li>
+          <li class="item"><span>Samsung Corporate-Sponsored Ph.D. Researcher</span></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="wrap">Junha Park, Seoul National University. Last updated December 2026.</div></footer>
+</body>
+</html>
